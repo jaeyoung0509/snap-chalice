@@ -1,0 +1,33 @@
+[project]
+name = "chalice-snap"
+version = "0.1.0"
+description = "Chalice wrapper for AWS Lambda SnapStart support"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "chalice>=1.30.0",
+    "click>=8.3.1",
+    "PyYAML>=6.0.0",
+]
+
+[project.scripts]
+chalice-snap = "chalice_snap.cli:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=9.0.2",
+    "pyright>=1.1.0",
+    "types-click",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chalice_snap"]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: marks tests that run chalice package (may take longer)",
+]
